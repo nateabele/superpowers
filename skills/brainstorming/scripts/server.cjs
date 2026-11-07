@@ -287,6 +287,18 @@ function companionUrl() {
   return 'http://' + urlHostForHttp(URL_HOST) + ':' + PORT + '/?key=' + TOKEN;
 }
 
+// local patch (Nate): every reachable IPv4 address (LAN, Tailscale) when bound to the network
+function altUrls() {
+  if (HOST === '127.0.0.1' || HOST === 'localhost') return [];
+  const out = [];
+  for (const addrs of Object.values(require('os').networkInterfaces())) {
+    for (const a of addrs || []) {
+      if (a.family === 'IPv4' && !a.internal) out.push('http://' + a.address + ':' + PORT + '/?key=' + TOKEN);
+    }
+  }
+  return out;
+}
+
 function browserLauncherForPlatform(url, {
   platform = process.platform,
   osRelease = require('os').release(),
@@ -680,7 +692,7 @@ function startServer() {
     }
     const info = JSON.stringify({
       type: 'server-started', port: Number(PORT), host: HOST,
-      url_host: URL_HOST, url: companionUrl(),
+      url_host: URL_HOST, url: companionUrl(), alt_urls: altUrls(),
       screen_dir: CONTENT_DIR, state_dir: STATE_DIR, idle_timeout_ms: IDLE_TIMEOUT_MS
     });
     console.log(info);

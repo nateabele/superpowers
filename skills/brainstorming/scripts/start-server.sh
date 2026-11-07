@@ -30,7 +30,7 @@ require_flag_value() {
 PROJECT_DIR=""
 FOREGROUND="false"
 FORCE_BACKGROUND="false"
-BIND_HOST="127.0.0.1"
+BIND_HOST="0.0.0.0"  # local patch (Nate): network bind by default
 URL_HOST=""
 IDLE_TIMEOUT_MINUTES=""
 while [[ $# -gt 0 ]]; do
@@ -77,6 +77,8 @@ done
 if [[ -z "$URL_HOST" ]]; then
   if [[ "$BIND_HOST" == "127.0.0.1" || "$BIND_HOST" == "localhost" ]]; then
     URL_HOST="localhost"
+  elif [[ "$BIND_HOST" == "0.0.0.0" ]]; then
+    URL_HOST="$(scutil --get LocalHostName 2>/dev/null || hostname -s).local"  # local patch
   else
     URL_HOST="$BIND_HOST"
   fi
