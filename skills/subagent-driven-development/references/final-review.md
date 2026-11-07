@@ -45,11 +45,20 @@ Before you delete anything, collect every ledger line containing `Ruling:` —
 preflight rulings, parked findings, breaker adjudications, all of them — into
 your final message under "Rulings I made", in the order you made them, each
 with what it costs if wrong, and every `minor (deferred)` line under
-"Deferred minors". Both lists are exhaustive: if the ledger holds a
-ruling, the list holds it. That list is the only place the decisions you
+"Deferred minors". The rulings list is the only place the decisions you
 took on your human partner's behalf reach them — they read it and rework
 whatever you got wrong. A ruling that dies with the workspace was a decision
 made in secret.
+
+The list holds only rulings that change the design or the functional outcome
+in a meaningful way: what the software does, refuses, stores, exposes, or
+costs the user. Leave out rulings about time or process (scheduling, starting
+a task early, a rebase, conflict resolution, test-lane wiring, which agent
+does what) and rulings of no ultimate consequence (a pure move, a cost of
+"nothing" with no behaviour change, internal structure the user never sees).
+Merge related rulings into one line and state each in user-visible terms.
+End the list with one line naming how many rulings were left out and which
+ledger files hold them.
 
 When the final whole-branch review is clean and its fixes are merged,
 delete this plan's workspace (`rm -rf <workspace>`) — the git history is
